@@ -13,6 +13,12 @@ interface Course {
   id: string
   title: string
   ageGrade: string
+  minAge: number
+  maxAge: number
+  grades: string[]
+  skillLevel: 'Beginner' | 'Intermediate' | 'Advanced' | 'Competition'
+  platformList: string[]
+  platforms: string
   price: string
   priceToken: 'label-lg' | 'label-md'
   badge: string
@@ -27,6 +33,12 @@ const COURSES: Course[] = [
     id: 'after-school-coding',
     title: 'After-School Coding',
     ageGrade: 'Ages 6–11 · Grades 2nd–5th',
+    minAge: 6,
+    maxAge: 11,
+    grades: ['1st-2nd', '3rd-5th'],
+    skillLevel: 'Beginner',
+    platformList: ['Scratch / Blockly'],
+    platforms: 'Partner School Sessions · 1 hr/session',
     price: '$175 / 6 sessions',
     priceToken: 'label-lg',
     badge: 'Coding',
@@ -39,6 +51,12 @@ const COURSES: Course[] = [
     id: 'after-school-robotics',
     title: 'After-School Robotics',
     ageGrade: 'Ages 6–11 · Grades 2nd–5th',
+    minAge: 6,
+    maxAge: 11,
+    grades: ['1st-2nd', '3rd-5th'],
+    skillLevel: 'Beginner',
+    platformList: ['LEGO SPIKE Essential', 'LEGO WeDo 2.0 / EV3'],
+    platforms: 'Partner School Sessions · 1 hr/session',
     price: '$175 / 6 sessions',
     priceToken: 'label-lg',
     badge: 'Robotics',
@@ -51,6 +69,12 @@ const COURSES: Course[] = [
     id: 'discoverer-robotics',
     title: 'Discoverer Robotics',
     ageGrade: 'Ages 5–7 · Grades Pre-K–3rd',
+    minAge: 5,
+    maxAge: 7,
+    grades: ['prek-k', '1st-2nd', '3rd-5th'],
+    skillLevel: 'Beginner',
+    platformList: ['LEGO SPIKE Essential', 'LEGO WeDo 2.0 / EV3'],
+    platforms: 'SPIKE Essential, WeDo 2.0, Ozobot Evo, Dash & Dot',
     price: '$450 / quarter (+ $100 yearly fee)',
     priceToken: 'label-md',
     badge: 'Beginner',
@@ -59,20 +83,105 @@ const COURSES: Course[] = [
     image: DISCOVERER_IMG,
     alt: 'Discoverer Robotics illustration',
   },
+  {
+    id: 'explorer-robotics',
+    title: 'Explorer Robotics',
+    ageGrade: 'Ages 8–10 · Elementary',
+    minAge: 8,
+    maxAge: 10,
+    grades: ['1st-2nd', '3rd-5th'],
+    skillLevel: 'Intermediate',
+    platformList: [
+      'LEGO SPIKE Essential',
+      'LEGO SPIKE Prime',
+      'LEGO WeDo 2.0 / EV3',
+      'VEX IQ / VEX Code',
+      'Scratch / Blockly',
+    ],
+    platforms: 'Blockly, Scratch, VEX Code, LEGO SPIKE Prime & EV3',
+    price: '$480 / quarter (+ $100 yearly fee)',
+    priceToken: 'label-md',
+    badge: 'Robotics',
+    badgeClass: 'bg-royal-blue text-light-on-primary',
+    tags: ['robotics', 'coding'],
+    image: ROBOTICS_IMG,
+    alt: 'Explorer Robotics illustration',
+  },
+  {
+    id: 'legoedu-challenger-robotics',
+    title: 'LegoEdu-Challenger Robotics',
+    ageGrade: 'Ages 10–13 · Elementary to Middle',
+    minAge: 10,
+    maxAge: 13,
+    grades: ['3rd-5th', '6th-8th'],
+    skillLevel: 'Advanced',
+    platformList: ['LEGO SPIKE Prime', 'Python'],
+    platforms: 'LEGO SPIKE Prime, Computer Science & AI, Python',
+    price: '$480 / quarter (+ $100 yearly fee)',
+    priceToken: 'label-md',
+    badge: 'Advanced',
+    badgeClass: 'bg-royal-blue-deep text-light-on-primary',
+    tags: ['robotics', 'coding', 'advanced'],
+    image: afterSchoolCodingImg,
+    alt: 'LegoEdu-Challenger Robotics illustration',
+  },
+  {
+    id: 'vex-challenger-robotics',
+    title: 'VEX-Challenger Robotics',
+    ageGrade: 'Ages 10–13 · Elementary to Middle',
+    minAge: 10,
+    maxAge: 13,
+    grades: ['3rd-5th', '6th-8th'],
+    skillLevel: 'Advanced',
+    platformList: ['VEX IQ / VEX Code'],
+    platforms: 'VEX IQ, VEX Code, VEX CODE VR',
+    price: 'Quarterly Program · Term Pricing',
+    priceToken: 'label-md',
+    badge: 'Advanced',
+    badgeClass: 'bg-royal-blue-deep text-light-on-primary',
+    tags: ['robotics', 'coding', 'advanced'],
+    image: DISCOVERER_IMG,
+    alt: 'VEX-Challenger Robotics illustration',
+  },
+  {
+    id: 'fll-challenge-workshops',
+    title: 'FLL Challenge Workshops',
+    ageGrade: 'Ages 9–14 · Competition Prep',
+    minAge: 9,
+    maxAge: 14,
+    grades: ['3rd-5th', '6th-8th'],
+    skillLevel: 'Competition',
+    platformList: ['LEGO SPIKE Essential', 'Python'],
+    platforms: 'LEGO SPIKE Essential, Python, Robot Game & Regional Prep',
+    price: 'Season / Workshop Inquiry',
+    priceToken: 'label-md',
+    badge: 'Competition',
+    badgeClass: 'bg-warning-bg text-warning-text',
+    tags: ['robotics', 'competition'],
+    image: ROBOTICS_IMG,
+    alt: 'FLL Challenge Workshops illustration',
+  },
 ]
 
 const FILTERS = [
   { id: 'all', label: 'All' },
-  { id: 'beginner', label: 'Beginner' },
   { id: 'robotics', label: 'Robotics' },
   { id: 'coding', label: 'Coding' },
-  { id: 'after-school', label: 'After-School' },
+  { id: 'competition', label: 'Competition' },
+  { id: 'camp', label: 'Camp' },
 ]
 
 export const CoursesPage: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [activeFilter, setActiveFilter] = useState('all')
+
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [childAge, setChildAge] = useState('')
+  const [gradeLevel, setGradeLevel] = useState('any')
+  const [skillLevel, setSkillLevel] = useState('any')
+  const [platform, setPlatform] = useState('any')
+
   const searchInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -81,6 +190,19 @@ export const CoursesPage: React.FC = () => {
     }
   }, [searchOpen])
 
+  const activeFilterCount =
+    (childAge.trim() ? 1 : 0) +
+    (gradeLevel !== 'any' ? 1 : 0) +
+    (skillLevel !== 'any' ? 1 : 0) +
+    (platform !== 'any' ? 1 : 0)
+
+  const resetDetailedFilters = () => {
+    setChildAge('')
+    setGradeLevel('any')
+    setSkillLevel('any')
+    setPlatform('any')
+  }
+
   const filteredCourses = COURSES.filter((course) => {
     const matchesFilter = activeFilter === 'all' || course.tags.includes(activeFilter)
     const q = searchQuery.toLowerCase().trim()
@@ -88,8 +210,27 @@ export const CoursesPage: React.FC = () => {
       !q ||
       course.title.toLowerCase().includes(q) ||
       course.ageGrade.toLowerCase().includes(q) ||
+      course.platforms.toLowerCase().includes(q) ||
       course.badge.toLowerCase().includes(q)
-    return matchesFilter && matchesQuery
+
+    const parsedAge = Number(childAge.trim())
+    const matchesAge =
+      !childAge.trim() ||
+      Number.isNaN(parsedAge) ||
+      (parsedAge >= course.minAge && parsedAge <= course.maxAge)
+
+    const matchesGrade = gradeLevel === 'any' || course.grades.includes(gradeLevel)
+    const matchesSkill = skillLevel === 'any' || course.skillLevel === skillLevel
+    const matchesPlatform = platform === 'any' || course.platformList.includes(platform)
+
+    return (
+      matchesFilter &&
+      matchesQuery &&
+      matchesAge &&
+      matchesGrade &&
+      matchesSkill &&
+      matchesPlatform
+    )
   })
 
   return (
@@ -97,15 +238,33 @@ export const CoursesPage: React.FC = () => {
       {/* Royal Blue Top Header */}
       <header className="sticky top-0 z-20 bg-royal-blue text-light-on-primary px-4 py-3.5 flex items-center justify-between shadow-sm">
         <h1 className="font-headline text-headline-sm text-light-on-primary">Our Courses</h1>
-        <button
-          type="button"
-          aria-label="Search courses"
-          aria-expanded={searchOpen}
-          onClick={() => setSearchOpen((prev) => !prev)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-royal-blue-deep/60 text-light-on-primary transition-colors duration-state-change hover:bg-royal-blue-deep"
-        >
-          <span className="material-symbols-outlined text-[20px]">search</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Filter courses"
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen((prev) => !prev)}
+            className={`relative inline-flex h-9 items-center gap-1 rounded-full px-3 text-light-on-primary transition-colors duration-state-change ${
+              filtersOpen || activeFilterCount > 0
+                ? 'bg-vibrant-orange text-on-vibrant-orange'
+                : 'bg-royal-blue-deep/60 hover:bg-royal-blue-deep'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[18px]">tune</span>
+            <span className="font-body text-label-sm">
+              {activeFilterCount > 0 ? `Filters (${activeFilterCount})` : 'Filters'}
+            </span>
+          </button>
+          <button
+            type="button"
+            aria-label="Search courses"
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen((prev) => !prev)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-royal-blue-deep/60 text-light-on-primary transition-colors duration-state-change hover:bg-royal-blue-deep"
+          >
+            <span className="material-symbols-outlined text-[20px]">search</span>
+          </button>
+        </div>
       </header>
 
       {/* Collapsible Search Bar */}
@@ -123,15 +282,15 @@ export const CoursesPage: React.FC = () => {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search robotics, coding, ages..."
+              placeholder="Search robotics, coding, Python, VEX..."
               className="w-full rounded-md border border-light-outline-variant bg-pure-white pl-10 pr-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-royal-blue focus:ring-2 focus:ring-light-primary-container focus:outline-none"
             />
           </div>
         </div>
       )}
 
-      <main className="flex-1 px-4 pt-4 flex flex-col gap-4">
-        {/* Horizontal Filter Chips */}
+      <main className="flex-1 px-4 pt-4 flex flex-col gap-3.5">
+        {/* Horizontal Category Chips */}
         <div
           className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1"
           role="group"
@@ -157,14 +316,121 @@ export const CoursesPage: React.FC = () => {
           })}
         </div>
 
+        {/* Mobile-Optimized 2x2 Filter Panel */}
+        {filtersOpen && (
+          <section
+            aria-label="Detailed course filters"
+            className="rounded-lg bg-pure-white p-3.5 border border-light-outline-variant shadow-[0_2px_10px_rgba(30,64,175,0.06)] flex flex-col gap-3"
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-title text-label-lg text-light-on-surface">
+                Filter by Student &amp; Platform
+              </span>
+              {activeFilterCount > 0 && (
+                <button
+                  type="button"
+                  onClick={resetDetailedFilters}
+                  className="font-body text-label-sm text-royal-blue underline underline-offset-2"
+                >
+                  Clear all
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="font-body text-label-sm text-light-on-surface-variant">
+                  Child&apos;s Age
+                </span>
+                <input
+                  type="number"
+                  min={4}
+                  max={18}
+                  inputMode="numeric"
+                  value={childAge}
+                  onChange={(e) => setChildAge(e.target.value)}
+                  placeholder="Any age"
+                  className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-2.5 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-royal-blue focus:bg-pure-white focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1">
+                <span className="font-body text-label-sm text-light-on-surface-variant">
+                  Grade Level
+                </span>
+                <select
+                  value={gradeLevel}
+                  onChange={(e) => setGradeLevel(e.target.value)}
+                  className="w-full rounded-md border border-light-outline-variant bg-pure-white px-2.5 py-2 font-body text-body-sm text-light-on-surface focus:border-royal-blue focus:outline-none"
+                >
+                  <option value="any">Any Grade</option>
+                  <option value="prek-k">Pre-K – K</option>
+                  <option value="1st-2nd">1st – 2nd</option>
+                  <option value="3rd-5th">3rd – 5th</option>
+                  <option value="6th-8th">6th – 8th</option>
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1">
+                <span className="font-body text-label-sm text-light-on-surface-variant">
+                  Skill Level
+                </span>
+                <select
+                  value={skillLevel}
+                  onChange={(e) => setSkillLevel(e.target.value)}
+                  className="w-full rounded-md border border-light-outline-variant bg-pure-white px-2.5 py-2 font-body text-body-sm text-light-on-surface focus:border-royal-blue focus:outline-none"
+                >
+                  <option value="any">Any Level</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                  <option value="Competition">Competition</option>
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1">
+                <span className="font-body text-label-sm text-light-on-surface-variant">
+                  Robotics Platform
+                </span>
+                <select
+                  value={platform}
+                  onChange={(e) => setPlatform(e.target.value)}
+                  className="w-full rounded-md border border-light-outline-variant bg-pure-white px-2.5 py-2 font-body text-body-sm text-light-on-surface focus:border-royal-blue focus:outline-none"
+                >
+                  <option value="any">Any Platform</option>
+                  <option value="LEGO SPIKE Essential">SPIKE Essential</option>
+                  <option value="LEGO SPIKE Prime">SPIKE Prime</option>
+                  <option value="LEGO WeDo 2.0 / EV3">WeDo 2.0 / EV3</option>
+                  <option value="VEX IQ / VEX Code">VEX IQ / Code</option>
+                  <option value="Scratch / Blockly">Scratch / Blockly</option>
+                  <option value="Python">Python</option>
+                </select>
+              </label>
+            </div>
+          </section>
+        )}
+
         {/* Course Cards List */}
         <div className="grid grid-cols-1 gap-4">
           {filteredCourses.length === 0 ? (
-            <div className="rounded-lg bg-pure-white p-6 border border-light-outline-variant text-center flex flex-col gap-2">
+            <div className="rounded-lg bg-pure-white p-6 border border-light-outline-variant text-center flex flex-col items-center gap-2">
               <p className="font-title text-title-md text-light-on-surface">No courses found</p>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Try clearing your search or selecting another category.
+                Try adjusting your age, grade, or platform filters.
               </p>
+              {(activeFilterCount > 0 || activeFilter !== 'all' || searchQuery) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetDetailedFilters()
+                    setActiveFilter('all')
+                    setSearchQuery('')
+                  }}
+                  className="mt-1 rounded-md bg-light-primary-container px-3.5 py-1.5 font-body text-label-md text-royal-blue"
+                >
+                  Reset Filters
+                </button>
+              )}
             </div>
           ) : (
             filteredCourses.map((course) => (
@@ -188,6 +454,7 @@ export const CoursesPage: React.FC = () => {
                     <p className="font-body text-body-md text-light-on-surface-variant">
                       {course.ageGrade}
                     </p>
+                    <p className="font-body text-body-sm text-light-outline">{course.platforms}</p>
                   </div>
                   <div className="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
                     <div className="rounded-md bg-light-primary-container px-3 py-1.5">

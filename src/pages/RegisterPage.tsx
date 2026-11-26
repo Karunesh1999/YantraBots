@@ -237,6 +237,18 @@ export const RegisterPage: React.FC = () => {
                   <option value="discoverer-robotics">
                     Discoverer Robotics (Ages 5–7 · $450/quarter)
                   </option>
+                  <option value="explorer-robotics">
+                    Explorer Robotics (Ages 8–10 · $480/quarter)
+                  </option>
+                  <option value="legoedu-challenger-robotics">
+                    LegoEdu-Challenger Robotics (Ages 10–13 · $480/quarter)
+                  </option>
+                  <option value="vex-challenger-robotics">
+                    VEX-Challenger Robotics (Ages 10–13 · Quarterly)
+                  </option>
+                  <option value="fll-challenge-workshops">
+                    FLL Challenge Workshops (Ages 9–14 · Competition)
+                  </option>
                   <option value="after-school-coding">
                     After-School Coding (Ages 6–11 · $175/6 sessions)
                   </option>
